@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fcf9f6;
+  --color-cream-soft: #f7f1ec;
+  --color-surface: #ffffff;
+  --color-sakura: #d9788d;
+  --color-sakura-deep: #be5a72;
+  --color-sakura-soft: #fbecf0;
+  --color-sakura-muted: #eed5dc;
+  --color-lavender: #8f7ec0;
+  --color-lavender-deep: #6e5da3;
+  --color-lavender-soft: #f2eef9;
+  --color-lavender-muted: #ded7f0;
+  --color-ink: #2f2a2c;
+  --color-ink-secondary: #685f63;
+  --color-ink-muted: #988e92;
+  --color-line: #ede5e1;
+  --color-line-strong: #dfd4ce;
+  --color-sage: #6f9c88;
+  --color-sage-soft: #ebf4f0;
+  --color-amber-soft: #faf2e6;
+  --color-amber-ink: #9c6f33;
+}
+
+:root {
+  color-scheme: light;
+  font-family:
+    "PingFang SC", "Hiragino Sans GB", "MiSans", "HarmonyOS Sans SC", "OPPO Sans",
+    "Microsoft YaHei UI", "Microsoft YaHei", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  background-color: #fcf9f6;
+  color: #2f2a2c;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #fcf9f6;
+  color: #2f2a2c;
+  overflow-x: hidden;
+}
+
+/* Soft ambient backdrop using subtle boutique tones */
+.pp-backdrop {
+  background:
+    radial-gradient(ellipse 70% 50% at 8% -5%, rgba(251, 236, 240, 0.78), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 95% 4%, rgba(242, 238, 249, 0.72), transparent 65%),
+    #fcf9f6;
+}
+
+.pp-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #ede5e1;
+  border-radius: 24px;
+  box-shadow:
+    0 1px 2px rgba(47, 42, 44, 0.03),
+    0 8px 24px -16px rgba(143, 126, 192, 0.14);
+}
+
+.pp-card-subtle {
+  background: rgba(255, 253, 251, 0.9);
+  border: 1px solid #ede5e1;
+  border-radius: 20px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Gentle boutique animations */
+@keyframes ppFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ppSheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ppFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ppRingDraw {
+  from {
+    stroke-dashoffset: var(--ring-circumference, 520);
+  }
+  to {
+    stroke-dashoffset: var(--ring-offset, 0);
+  }
+}
+
+.animate-fade-up {
+  animation: ppFadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-sheet-up {
+  animation: ppSheetUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: ppFadeIn 0.22s ease-out both;
+}
+
+.animate-ring {
+  animation: ppRingDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-sheet-up,
+  .animate-fade-in,
+  .animate-ring {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom calm scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ded4cf;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}

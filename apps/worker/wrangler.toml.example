@@ -1,0 +1,27 @@
+# Cloudflare Workers + Static Assets + D1 deployment template for PeriodPal ($0 Free Tier)
+# Copy this file to wrangler.toml and fill in your real D1 database_id from:
+#   npx wrangler d1 create periodpal-db
+# Never commit secrets! Set PERIODPAL_ENCRYPTION_KEY via:
+#   npx wrangler secret put PERIODPAL_ENCRYPTION_KEY
+
+name = "periodpal"
+main = "dist/index.js"
+compatibility_date = "2026-01-01"
+
+[assets]
+directory = "../web/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "periodpal-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[vars]
+CONSENT_VERSION = "1.0"
+# Optional: comma-separated allowed origins when calling API cross-origin.
+# Leave empty for same-origin deployment (recommended).
+ALLOWED_ORIGINS = ""

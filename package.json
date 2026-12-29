@@ -1,0 +1,27 @@
+{
+  "name": "periodpal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PeriodPal — 免费、隐私优先的智能经期健康管理平台",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:core": "npm run build --workspace=@periodpal/core",
+    "build:api": "npm run build --workspace=@periodpal/api",
+    "build:worker": "npm run build --workspace=@periodpal/worker",
+    "build:web": "npm run build --workspace=@periodpal/web",
+    "build": "npm run build:core && npm run build:api && npm run build:worker && npm run build:web",
+    "dev:api": "npm run dev --workspace=@periodpal/api",
+    "dev:web": "npm run dev --workspace=@periodpal/web",
+    "test:core": "npm run test --workspace=@periodpal/core",
+    "test:api": "npm run test --workspace=@periodpal/api",
+    "test:worker": "npm run test --workspace=@periodpal/worker",
+    "test": "npm run build:core && npm run test:core && npm run build:api && npm run test:api && npm run build:worker && npm run test:worker",
+    "typecheck": "npm run typecheck --workspace=@periodpal/core && npm run typecheck --workspace=@periodpal/api && npm run typecheck --workspace=@periodpal/worker && npm run typecheck --workspace=@periodpal/web"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
